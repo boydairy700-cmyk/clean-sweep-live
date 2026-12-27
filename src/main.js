@@ -57,7 +57,7 @@ function react(kind,name='هدية تجريبية',source='محاكاة',imageUr
  else{helperBot(2);logGift(name,'فريق تنظيف خاص',true,'✨',source,imageUrl)}
  setPercent();
 }
-function showPage(id){activePage=id;all('.page').forEach(p=>p.classList.toggle('active',p.id===id));all('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='play'&&game.host.clientWidth)resizeStage(game);playSound('click')}
+function showPage(id){activePage=id;if(id!=='play')$('.gameaside').classList.remove('open');all('.page').forEach(p=>p.classList.toggle('active',p.id===id));all('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='play'&&game.host.clientWidth)resizeStage(game);playSound('click')}
 all('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));all('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
 function resizeStage(stage){const w=stage.host.clientWidth,h=stage.host.clientHeight;if(w&&h){stage.renderer.setSize(w,h,false);stage.camera.aspect=w/h;stage.camera.updateProjectionMatrix()}}
 all('[data-test]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.test;if(key==='follow')followHelp('متابع التجربة','محاكاة');else if(key==='likes'){spill(5);logGift('تكبيس تجريبي','50 إعجاب · زادت الأوساخ',false,'💥','محاكاة')}else react(key,key==='rose'?'وردة تجريبية':key==='galaxy'?'مجرة تجريبية':key==='spill'?'فوضى تجريبية':'فريق تنظيف تجريبي')}));
